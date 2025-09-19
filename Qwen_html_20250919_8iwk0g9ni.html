@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Ahmed Raza Content Marketplace</title>
+  <meta name="description" content="Buy and sell premium articles, stories, templates, and SEO content. 95% to writers, 5% platform fee." />
+
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: '#2563eb',
+            secondary: '#7c3aed',
+            accent: '#059669'
+          },
+          fontFamily: {
+            sans: ['Inter', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    body { font-family: 'Inter', sans-serif; }
+    .line-clamp-2 { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+    .hover\:scale-105:hover { transform: scale(1.05); }
+    .btn { @apply px-6 py-2 rounded-lg font-medium transition-all duration-200; }
+    .btn-blue { @apply bg-blue-600 text-white hover:bg-blue-700 shadow-md hover:shadow-lg; }
+    .btn-green { @apply bg-green-600 text-white hover:bg-green-700 shadow-md hover:shadow-lg; }
+    .btn-outline { @apply border border-gray-300 text-gray-700 hover:bg-gray-50; }
+  </style>
+</head>
+<body class="bg-gray-50 min-h-screen flex flex-col">
+
+<header class="bg-white shadow-sm sticky top-0 z-50">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex justify-between items-center h-16">
+      <!-- Logo -->
+      <div class="flex items-center">
+        <div class="w-10 h-10 bg-gradient-to-br from-blue-600 to-purple-700 rounded-xl flex items-center justify-center">
+          <span class="text-white font-bold text-lg">A</span>
+        </div>
+        <span class="ml-2 text-xl font-bold text-gray-900">AhmedRaza<span class="text-blue-600">CM</span></span>
+      </div>
+
+      <!-- Desktop Nav -->
+      <nav class="hidden md:flex space-x-8">
+        <a href="#home" class="text-blue-600 font-medium">Home</a>
+        <a href="#marketplace" class="text-gray-700 hover:text-blue-600">Marketplace</a>
+        <a href="#how-it-works" class="text-gray-700 hover:text-blue-600">How It Works</a>
+        <a href="#seller-guide" class="text-gray-700 hover:text-blue-600">For Writers</a>
+        <button onclick="showLoginModal()" class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 flex items-center gap-1">
+          <i data-lucide="user" class="w-4 h-4"></i> Login
+        </button>
+      </nav>
+
+      <!-- Mobile Menu Button -->
+      <button onclick="toggleMobileMenu()" class="md:hidden text-gray-700">
+        <i data-lucide="menu" class="w-6 h-6"></i>
+      </button>
+    </div>
+  </div>
+
+  <!-- Mobile Menu -->
+  <div id="mobile-menu" class="hidden md:hidden bg-white border-t">
+    <div class="px-4 pt-2 pb-3 space-y-1">
+      <a href="#home" class="block px-3 py-2 text-blue-600 font-medium">Home</a>
+      <a href="#marketplace" class="block px-3 py-2 text-gray-700">Marketplace</a>
+      <a href="#how-it-works" class="block px-3 py-2 text-gray-700">How It Works</a>
+      <a href="#seller-guide" class="block px-3 py-2 text-gray-700">For Writers</a>
+      <a href="#help" class="block px-3 py-2 text-gray-700">Help</a>
+      <button onclick="showLoginModal()" class="w-full text-left mt-2 flex items-center px-3 py-2 text-gray-700">
+        <i data-lucide="user" class="w-4 h-4 mr-2"></i>
+        Login / Register
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main-content">
+  <!-- Hero Section -->
+  <section id="home" class="bg-gradient-to-br from-blue-50 via-white to-purple-50 py-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      <h1 class="text-4xl md:text-6xl font-extrabold text-gray-900 mb-6">
+        Premium Content
+        <span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-purple-700"> Marketplace</span>
+      </h1>
+      <p class="text-xl text-gray-600 mb-8 max-w-3xl mx-auto">
+        Buy and sell high-quality articles, stories, templates, and research content. 
+        Trusted by writers and agencies worldwide.
+      </p>
+
+      <!-- Search Bar -->
+      <div class="max-w-2xl mx-auto mb-12">
+        <div class="relative">
+          <i data-lucide="search" class="absolute left-4 top-1/2 transform -translate-y-1/2 text-gray-400 w-5 h-5"></i>
+          <input
+            type="text"
+            placeholder="Search for articles, stories, templates..."
+            class="w-full pl-12 pr-4 py-4 text-lg border border-gray-300 rounded-xl focus:outline-none focus:ring-4 focus:ring-blue-100 focus:border-blue-500 shadow-lg"
+          />
+        </div>
+      </div>
+
+      <div class="flex flex-wrap justify-center gap-4 text-sm text-gray-600">
+        <span class="bg-white px-4 py-2 rounded-full shadow-sm">SEO Articles</span>
+        <span class="bg-white px-4 py-2 rounded-full shadow-sm">Fiction Stories</span>
+        <span class="bg-white px-4 py-2 rounded-full shadow-sm">Business Templates</span>
+        <span class="bg-white px-4 py-2 rounded-full shadow-sm">Research Notes</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Stats -->
+  <section class="py-12 bg-white border-t">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+        <div>
+          <div class="text-3xl font-bold text-gray-900">500+</div>
+          <div class="text-gray-600">Writers</div>
+        </div>
+        <div>
+          <div class="text-3xl font-bold text-gray-900">12K+</div>
+          <div class="text-gray-600">Content Items</div>
+        </div>
+        <div>
+          <div class="text-3xl font-bold text-gray-900">$1.2M+</div>
+          <div class="text-gray-600">Paid to Creators</div>
+        </div>
+        <div>
+          <div class="text-3xl font-bold text-gray-900">98%</div>
+          <div class="text-gray-600">Satisfaction</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Featured Listings -->
+  <section id="marketplace" class="py-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-8">
+        <h2 class="text-3xl font-bold text-gray-900 mb-4 sm:mb-0">Featured Content</h2>
+        <a href="#" class="text-blue-600 hover:text-blue-800 font-medium flex items-center">
+          View All →
+        </a>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <!-- Listing 1 -->
+        <div class="bg-white rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-300 overflow-hidden group">
+          <div class="relative">
+            <img src="https://placehold.co/400x250/f8f9fa/333?text=SEO+Content" alt="SEO Article" class="w-full h-48 object-cover group-hover:scale-105 transition-transform duration-300" />
+            <div class="absolute top-4 right-4">
+              <button class="bg-white/90 backdrop-blur-sm p-2 rounded-full hover:bg-white">
+                <i data-lucide="heart" class="w-5 h-5 text-gray-600 hover:text-red-500"></i>
+              </button>
+            </div>
+            <div class="absolute bottom-4 left-4">
+              <span class="bg-black/70 text-white text-xs px-3 py-1 rounded-full">SEO Article</span>
+            </div>
+          </div>
+          <div class="p-6">
+            <h3 class="text-xl font-bold text-gray-900 mb-2 line-clamp-2">SEO-Optimized Blog Post: AI in 2024</h3>
+            <p class="text-gray-600 mb-3">by Sarah Chen</p>
+            <div class="flex items-center mb-3">
+              <i data-lucide="star" class="w-4 h-4 text-yellow-400 fill-current"></i>
+              <span class="text-sm text-gray-700 ml-1">4.9</span>
+              <span class="text-sm text-gray-500 ml-2">(32 reviews)</span>
+            </div>
+            <div class="flex flex-wrap gap-2 text-xs text-gray-500 mb-4">
+              <span>1200 words</span>
+              <span>•</span>
+              <span>Instant delivery</span>
+            </div>
+            <div class="flex justify-between items-center">
+              <div class="text-2xl font-bold text-gray-900">$89</div>
+              <button onclick="buyContent('AI SEO Article', 89)" class="bg-blue-600 text-white px-6 py-2 rounded-xl hover:bg-blue-700 transition-colors font-medium">
+                Buy Now
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Listing 2 -->
+        <div class="bg-white rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-300 overflow-hidden group">
+          <div class="relative">
+            <img src="https://placehold.co/400x250/e3f2fd/1976d2?text=Fiction+Story" alt="Fiction Story" class="w-full h-48 object-cover group-hover:scale-105 transition-transform duration-300" />
+            <div class="absolute top-4 right-4">
+              <button class="bg-white/90 backdrop-blur-sm p-2 rounded-full hover:bg-white">
+                <i data-lucide="heart" class="w-5 h-5 text-gray-600 hover:text-red-500"></i>
+              </button>
+            </div>
+            <div class="absolute bottom-4 left-4">
+              <span class="bg-black/70 text-white text-xs px-3 py-1 rounded-full">Short Story</span>
+            </div>
+          </div>
+          <div class="p-6">
+            <h3 class="text-xl font-bold text-gray-900 mb-2 line-clamp-2">Fiction Short Story: The Last Library</h3>
+            <p class="text-gray-600 mb-3">by James Reed</p>
+            <div class="flex items-center mb-3">
+              <i data-lucide="star" class="w-4 h-4 text-yellow-400 fill-current"></i>
+              <span class="text-sm text-gray-700 ml-1">4.8</span>
+              <span class="text-sm text-gray-500 ml-2">(18 reviews)</span>
+            </div>
+            <div class="flex flex-wrap gap-2 text-xs text-gray-500 mb-4">
+              <span>850 words</span>
+              <span>•</span>
+              <span>Instant delivery</span>
+            </div>
+            <div class="flex justify-between items-center">
+              <div class="text-2xl font-bold text-gray-900">$45</div>
+              <button onclick="buyContent('The Last Library', 45)" class="bg-blue-600 text-white px-6 py-2 rounded-xl hover:bg-blue-700 transition-colors font-medium">
+                Buy Now
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Listing 3 -->
+        <div class="bg-white rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-300 overflow-hidden group">
+          <div class="relative">
+            <img src="https://placehold.co/400x250/f3e5f5/7b1fa2?text=Pitch+Deck" alt="Template" class="w-full h-48 object-cover group-hover:scale-105 transition-transform duration-300" />
+            <div class="absolute top-4 right-4">
+              <button class="bg-white/90 backdrop-blur-sm p-2 rounded-full hover:bg-white">
+                <i data-lucide="heart" class="w-5 h-5 text-gray-600 hover:text-red-500"></i>
+              </button>
+            </div>
+            <div class="absolute bottom-4 left-4">
+              <span class="bg-black/70 text-white text-xs px-3 py-1 rounded-full">Template</span>
+            </div>
+          </div>
+          <div class="p-6">
+            <h3 class="text-xl font-bold text-gray-900 mb-2 line-clamp-2">Startup Pitch Deck Template</h3>
+            <p class="text-gray-600 mb-3">by Lena Park</p>
+            <div class="flex items-center mb-3">
+              <i data-lucide="star" class="w-4 h-4 text-yellow-400 fill-current"></i>
+              <span class="text-sm text-gray-700 ml-1">5.0</span>
+              <span class="text-sm text-gray-500 ml-2">(24 reviews)</span>
+            </div>
+            <div class="flex flex-wrap gap-2 text-xs text-gray-500 mb-4">
+              <span>50 pages</span>
+              <span>•</span>
+              <span>Instant delivery</span>
+            </div>
+            <div class="flex justify-between items-center">
+              <div class="text-2xl font-bold text-gray-900">$120</div>
+              <button onclick="buyContent('Pitch Deck Template', 120)" class="bg-blue-600 text-white px-6 py-2 rounded-xl hover:bg-blue-700 transition-colors font-medium">
+                Buy Now
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- How It Works -->
+  <section id="how-it-works" class="py-16 bg-gray-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <h2 class="text-3xl font-bold text-center text-gray-900 mb-12">How It Works</h2>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div class="text-center">
+          <div class="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-4">
+            <i data-lucide="file-text" class="w-8 h-8 text-blue-600"></i>
+          </div>
+          <h3 class="text-xl font-bold text-gray-900 mb-3">1. Create & Upload</h3>
+          <p class="text-gray-600">Writers publish articles, stories, templates with pricing and delivery terms.</p>
+        </div>
+        <div class="text-center">
+          <div class="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
+            <i data-lucide="shopping-cart" class="w-8 h-8 text-green-600"></i>
+          </div>
+          <h3 class="text-xl font-bold text-gray-900 mb-3">2. Browse & Buy</h3>
+          <p class="text-gray-600">Buyers search, preview, and securely purchase content with instant delivery.</p>
+        </div>
+        <div class="text-center">
+          <div class="w-16 h-16 bg-purple-100 rounded-full flex items-center justify-center mx-auto mb-4">
+            <i data-lucide="dollar-sign" class="w-8 h-8 text-purple-600"></i>
+          </div>
+          <h3 class="text-xl font-bold text-gray-900 mb-3">3. Get Paid</h3>
+          <p class="text-gray-600">Sellers receive 95% of each sale automatically. Platform takes 5% commission.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA for Writers -->
+  <section class="py-16 bg-gradient-to-r from-blue-600 to-purple-700 text-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      <h2 class="text-3xl md:text-4xl font-bold mb-6">Earn 95% of Every Sale</h2>
+      <p class="text-xl mb-8 opacity-90 max-w-2xl mx-auto">
+        Join thousands of writers earning passive income from their content. 
+        Set your prices, keep control, get paid automatically.
+      </p>
+      <div class="flex flex-col sm:flex-row gap-4 justify-center">
+        <button onclick="alert('Registration opens soon!')" class="bg-white text-blue-600 px-8 py-4 rounded-xl font-bold hover:bg-gray-100 transition-colors btn">
+          Start Selling Today
+        </button>
+        <button onclick="alert('Seller guide coming soon!')" class="border-2 border-white text-white px-8 py-4 rounded-xl font-medium hover:bg-white/10 transition-colors btn">
+          Seller Guide
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Seller Dashboard Preview -->
+  <section id="seller-guide" class="py-16 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <h2 class="text-3xl font-bold text-gray-900 mb-8">Seller Dashboard Preview</h2>
+      <div class="bg-gray-50 rounded-2xl p-6 mb-8">
+        <h3 class="text-xl font-semibold text-gray-900 mb-4">Your Earnings (Simulated)</h3>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-6">
+          <div class="bg-white p-4 rounded-lg shadow">
+            <p class="text-gray-600">Total Sales</p>
+            <p class="text-2xl font-bold text-gray-900">$4,230</p>
+          </div>
+          <div class="bg-white p-4 rounded-lg shadow">
+            <p class="text-gray-600">Pending Payout</p>
+            <p class="text-2xl font-bold text-yellow-600">$890</p>
+          </div>
+          <div class="bg-white p-4 rounded-lg shadow">
+            <p class="text-gray-600">This Month</p>
+            <p class="text-2xl font-bold text-green-600">$1,120</p>
+          </div>
+        </div>
+        <h4 class="font-medium text-gray-900 mb-3">Recent Sales</h4>
+        <div class="space-y-3">
+          <div class="flex justify-between p-3 bg-white rounded-lg">
+            <span>SEO Article - AI Trends</span>
+            <span class="font-bold text-green-600">$89</span>
+          </div>
+          <div class="flex justify-between p-3 bg-white rounded-lg">
+            <span>Business Template Pack</span>
+            <span class="font-bold text-green-600">$120</span>
+          </div>
+          <div class="flex justify-between p-3 bg-white rounded-lg">
+            <span>Fiction Story: Time Traveler</span>
+            <span class="font-bold text-green-600">$45</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Owner Commission Info -->
+  <section class="py-12 bg-blue-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      <div class="inline-flex items-center bg-white px-6 py-3 rounded-full shadow-sm">
+        <i data-lucide="shield-check" class="w-5 h-5 text-blue-600 mr-2"></i>
+        <span class="font-medium text-gray-900">Owner Commission: <strong>5%</strong> on every transaction – automatically deducted and tracked.</span>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- Footer -->
+<footer class="bg-gray-900 text-white pt-16 pb-8">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-12">
+      <div>
+        <div class="flex items-center mb-4">
+          <div class="w-8 h-8 bg-gradient-to-br from-blue-600 to-purple-700 rounded-lg flex items-center justify-center">
+            <span class="text-white font-bold">A</span>
+          </div>
+          <span class="ml-2 text-lg font-bold">AhmedRazaCM</span>
+        </div>
+        <p class="text-gray-400 mb-4">
+          The premium marketplace for high-quality written content. 
+          Trusted by creators and businesses worldwide.
+        </p>
+        <div class="flex space-x-4">
+          <a href="#" class="text-gray-400 hover:text-white">
+            <i data-lucide="twitter" class="w-5 h-5"></i>
+          </a>
+          <a href="#" class="text-gray-400 hover:text-white">
+            <i data-lucide="facebook" class="w-5 h-5"></i>
+          </a>
+        </div>
+      </div>
+      <div>
+        <h3 class="font-bold text-lg mb-4">For Buyers</h3>
+        <ul class="space-y-2 text-gray-400">
+          <li><a href="#" class="hover:text-white transition-colors">Browse Content</a></li>
+          <li><a href="#" class="hover:text-white transition-colors">Pricing Plans</a></li>
+          <li><a href="#" class="hover:text-white transition-colors">How to Buy</a></li>
+          <li><a href="#" class="hover:text-white transition-colors">Enterprise</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="font-bold text-lg mb-4">For Writers</h3>
+        <ul class="space-y-2 text-gray-400">
+          <li><a href="#" class="hover:text-white transition-colors">Start Selling</a></li>
+          <li><a href="#" class="hover:text-white transition-colors">Payout Methods</a></li>
+          <li><a href="#" class="hover:text-white transition-colors">Seller Guidelines</a></li>
+          <li><a href="#" class="hover:text-white transition-colors">FAQ</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="font-bold text-lg mb-4">Support</h3>
+        <ul class="space-y-2 text-gray-400">
+          <li><a href="#" class="hover:text-white transition-colors">Help Center</a></li>
+          <li><a href="mailto:raza101ab000@gmail.com" class="hover:text-white transition-colors">Contact Us</a></li>
+          <li><a href="#" class="hover:text-white transition-colors">Refund Policy</a></li>
+          <li><a href="#" class="hover:text-white transition-colors">Terms of Service</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="pt-8 border-t border-gray-800 text-center text-gray-400 text-sm">
+      <p>&copy; 2024 Ahmed Raza Content Marketplace. All rights reserved.</p>
+      <p class="mt-1">Owner Commission: <strong>5%</strong> on all sales | Contact: raza101ab000@gmail.com</p>
+    </div>
+  </div>
+</footer>
+
+<!-- Login/Register Modal -->
+<div id="auth-modal" class="fixed inset-0 bg-black/50 hidden flex items-center justify-center z-50">
+  <div class="bg-white rounded-2xl p-8 max-w-md w-full mx-4 shadow-2xl">
+    <h3 class="text-2xl font-bold text-gray-900 mb-6">Welcome Back</h3>
+    <form onsubmit="loginUser(event)">
+      <div class="mb-4">
+        <label class="block text-gray-700 mb-2">Email</label>
+        <input type="email" id="modal-email" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" required />
+      </div>
+      <div class="mb-6">
+        <label class="block text-gray-700 mb-2">Password</label>
+        <input type="password" id="modal-pass" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" required />
+      </div>
+      <button type="submit" class="w-full btn btn-blue py-3">Log In</button>
+    </form>
+    <p class="mt-4 text-center text-gray-600">
+      Don't have an account? <a href="#" class="text-blue-600">Register</a>
+    </p>
+    <button onclick="hideModal()" class="absolute top-4 right-4 text-gray-500 hover:text-gray-700">
+      <i data-lucide="x" class="w-6 h-6"></i>
+    </button>
+  </div>
+</div>
+
+<!-- Purchase Success Modal -->
+<div id="success-modal" class="fixed inset-0 bg-black/50 hidden flex items-center justify-center z-50">
+  <div class="bg-white rounded-2xl p-8 max-w-md w-full mx-4 shadow-2xl text-center">
+    <i data-lucide="check-circle" class="w-16 h-16 text-green-500 mx-auto mb-4"></i>
+    <h3 class="text-2xl font-bold text-gray-900 mb-2">Purchase Successful!</h3>
+    <p class="text-gray-600 mb-4">You've bought <span id="purchased-item" class="font-medium"></span>.</p>
+    
+    <!-- Commission Breakdown -->
+    <div class="bg-gray-50 p-4 rounded-lg mb-4 text-left">
+      <h4 class="font-semibold text-gray-900 mb-2">Transaction Details:</h4>
+      <p>Total: $<span id="total-amount"></span></p>
+      <p class="text-green-600">You earn: $<span id="seller-earnings"></span> (95%)</p>
+      <p class="text-blue-600">Platform fee: $<span id="commission-amount"></span> (5%)</p>
+    </div>
+
+    <button onclick="downloadContent()" class="w-full btn btn-green py-3 mb-3">Download File</button>
+    <button onclick="closeSuccessModal()" class="text-gray-600 hover:text-gray-800">Close</button>
+  </div>
+</div>
+
+<script>
+  // Initialize Lucide icons
+  lucide.createIcons();
+
+  // Toggle mobile menu
+  function toggleMobileMenu() {
+    const menu = document.getElementById('mobile-menu');
+    menu.classList.toggle('hidden');
+  }
+
+  // Show login modal
+  function showLoginModal() {
+    document.getElementById('auth-modal').classList.remove('hidden');
+  }
+
+  // Hide modal
+  function hideModal() {
+    document.getElementById('auth-modal').classList.add('hidden');
+  }
+
+  // Fake login
+  function loginUser(e) {
+    e.preventDefault();
+    alert('Logged in successfully as buyer!');
+    document.getElementById('auth-modal').classList.add('hidden');
+  }
+
+  // Buy content simulation
+  function buyContent(title, price) {
+    document.getElementById('purchased-item').textContent = title;
+    document.getElementById('total-amount').textContent = price.toFixed(2);
+    
+    const commission = (price * 0.05).toFixed(2);
+    const sellerGets = (price - commission).toFixed(2);
+    
+    document.getElementById('commission-amount').textContent = commission;
+    document.getElementById('seller-earnings').textContent = sellerGets;
+
+    document.getElementById('success-modal').classList.remove('hidden');
+  }
+
+  // Download content
+  function downloadContent() {
+    alert('✅ Your file has been downloaded!\nThank you for using Ahmed Raza Content Marketplace.');
+    closeSuccessModal();
+  }
+
+  // Close success modal
+  function closeSuccessModal() {
+    document.getElementById('success-modal').classList.add('hidden');
+  }
+
+  // Close modals when clicking outside
+  window.onclick = function(e) {
+    const authModal = document.getElementById('auth-modal');
+    const successModal = document.getElementById('success-modal');
+    if (e.target === authModal) authModal.classList.add('hidden');
+    if (e.target === successModal) successModal.classList.add('hidden');
+  }
+</script>
+
+</body>
+</html>
